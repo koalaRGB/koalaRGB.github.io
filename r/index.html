@@ -13,7 +13,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Rutina compartida · Temporizador</title>
+<title>Rutina compartida · Timing</title>
+<!-- La "tarjeta" que muestran WhatsApp, Telegram… al pegar el enlace: así dice Timing, no solo la dirección. -->
+<meta property="og:site_name" content="Timing">
+<meta property="og:title" content="Te compartieron una rutina de Timing">
+<meta property="og:description" content="Tócalo para abrirla en la app Timing y guardarla en tus rutinas.">
+<meta property="og:type" content="website">
 <style>
   :root { --fondo:#0D1015; --sup:#161A21; --sup2:#1F242D; --texto:#F3F5F8; --suave:#A3ACB9; --verde:#34D17A; --sobre:#06210F; --linea:#2E3541; }
   @media (prefers-color-scheme: light) { :root { --fondo:#F4F5F7; --sup:#FFFFFF; --sup2:#ECEEF2; --texto:#14181F; --suave:#5B6472; --verde:#1FA35B; --sobre:#FFFFFF; --linea:#DDE1E7; } }
@@ -42,7 +47,7 @@
   <ul id="tarjetas"></ul>
   <a class="boton principal oculto" id="abrir" href="#">Abrir en la app</a>
   <a class="boton secundario" id="tienda" href="https://play.google.com/store/apps/details?id=com.koalargb.temporizador">Conseguir la app en Google Play</a>
-  <p class="nota" id="nota">Temporizador es una app de Android para entrenar con timers, series y rondas. Instálala y vuelve a tocar el enlace para guardar esta rutina.</p>
+  <p class="nota" id="nota">Timing es una app de Android para entrenar con timers, series y rondas. Instálala y vuelve a tocar el enlace para guardar esta rutina.</p>
 </main>
 <script>
 (function () {
@@ -54,12 +59,12 @@
   var en = !/^es\b/i.test(navigator.language || "es");
   var T = en ? {
     etiqueta: "Someone shared a routine with you", abrir: "Open in the app", tienda: "Get the app on Google Play",
-    nota: "Workout Timer is an Android app to train with timers, sets and rounds. Install it and tap the link again to save this routine.",
+    nota: "Timing is an Android app to train with timers, sets and rounds. Install it and tap the link again to save this routine.",
     tarjetas: function (n) { return n + (n === 1 ? " card" : " cards"); }, error: "This link is incomplete. Ask them to send it again.",
     tipos: { cronometro: "Stopwatch", temporizador: "Timer", contador: "Counter", subrutina: "Subroutine" }
   } : {
     etiqueta: "Te compartieron una rutina", abrir: "Abrir en la app", tienda: "Conseguir la app en Google Play",
-    nota: "Temporizador es una app de Android para entrenar con timers, series y rondas. Instálala y vuelve a tocar el enlace para guardar esta rutina.",
+    nota: "Timing es una app de Android para entrenar con timers, series y rondas. Instálala y vuelve a tocar el enlace para guardar esta rutina.",
     tarjetas: function (n) { return n + (n === 1 ? " tarjeta" : " tarjetas"); }, error: "El enlace está incompleto. Pide que te lo vuelvan a enviar.",
     tipos: { cronometro: "Cronómetro", temporizador: "Temporizador", contador: "Contador", subrutina: "Subrutina" }
   };
@@ -91,7 +96,7 @@
     var flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
     new Response(flujo).text().then(function (texto) {
       var rutina = JSON.parse(texto);
-      document.title = rutina.nombre + " · Temporizador";
+      document.title = rutina.nombre + " · Timing";
       poner("nombre", rutina.nombre);
       var lista = document.getElementById("tarjetas");
       var n = (rutina.tarjetas || []).length;
